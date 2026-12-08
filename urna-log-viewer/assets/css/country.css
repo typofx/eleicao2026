@@ -1,0 +1,226 @@
+/* Clean white and black monospace styles for the country location selector */
+
+.country-page,
+.country-page *,
+.country-selector,
+.country-selector * {
+    box-sizing: border-box;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+.country-page {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    background: #ffffff;
+    color: #000000;
+    font-family: monospace;
+    line-height: 1.5;
+}
+
+.country-container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.country-card {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    padding: 28px;
+}
+
+.country-card h1 {
+    margin: 0 0 6px;
+    font-size: 1.45rem;
+    color: #000000;
+}
+
+.country-subtitle {
+    margin: 0 0 22px;
+    color: #000000;
+    font-size: 0.94rem;
+}
+
+.country-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.country-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.country-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #000000;
+}
+
+.country-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #000000;
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 4px;
+}
+
+.country-field select:focus {
+    outline: 2px solid #000000;
+    outline-offset: 1px;
+}
+
+.country-field select:disabled {
+    background: #ffffff;
+    color: #666666;
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+.country-field[hidden],
+.country-abroad[hidden],
+.country-notice[hidden],
+.country-error[hidden] {
+    display: none;
+}
+
+.country-abroad {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.country-notice {
+    padding: 13px 15px;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid #000000;
+    color: #000000;
+    font-size: 0.9rem;
+}
+
+.country-notice strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.country-notice p {
+    margin: 0;
+}
+
+.country-error {
+    padding: 12px 14px;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid #000000;
+    border-left-width: 3px;
+    color: #000000;
+    font-size: 0.9rem;
+}
+
+.country-actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.country-btn {
+    padding: 10px 20px;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #000000;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.country-btn:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
+.country-btn:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+}
+
+.country-result {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-radius: 4px;
+    background: #ffffff;
+    border: 1px solid #000000;
+    color: #000000;
+    font-size: 0.92rem;
+}
+
+.country-result ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.country-result.is-error {
+    border-left-width: 3px;
+}
+
+.country-log-section {
+    margin: 24px auto 0;
+    max-width: 960px;
+}
+
+.country-log-header {
+    padding: 10px 14px;
+    border: 1px solid #000000;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: #ffffff;
+    font-size: 0.88rem;
+}
+
+.country-log {
+    margin: 0;
+    padding: 14px;
+    max-height: 420px;
+    overflow: auto;
+    border: 1px solid #000000;
+    border-radius: 0 0 4px 4px;
+    background: #ffffff;
+    color: #000000;
+    font-family: inherit;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: pre;
+}
+
+.country-log-path {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+    .country-page {
+        padding: 20px 12px;
+    }
+
+    .country-card {
+        padding: 20px 16px;
+    }
+
+    .country-btn {
+        width: 100%;
+    }
+}
