@@ -1,0 +1,6 @@
+docs/*.dat
+docs/*.txt
+docs/*.log
+.json/data/*.json
+*.bck
+error_log
