@@ -1,0 +1,166 @@
+[
+    {
+        "nickname": "Poll Workers Appearance",
+        "term": "Mesário "
+    },
+    {
+        "nickname": "Typed by Poll Worker",
+        "term": "digitado pelo mesário foi: "
+    },
+    {
+        "nickname": "Attempt 1 of 4",
+        "term": "Tentativa [1] de [4] "
+    },
+    {
+        "nickname": "Attempt 2 of 4",
+        "term": "Tentativa [2] de [4] "
+    },
+    {
+        "nickname": "Attempt 3 of 4",
+        "term": "Tentativa [3] de [4] "
+    },
+    {
+        "nickname": "Attempt 4 of 4",
+        "term": "Tentativa [4] de [4] "
+    },
+    {
+        "nickname": "DATE_OF_BIRTH",
+        "term": "Ano de nascimento digitado é igual ao do cadastro"
+    },
+    {
+        "nickname": "BIO_POLL_WORKER",
+        "term": "Biometria coletada não é do mesário"
+    },
+    {
+        "nickname": "teste123",
+        "term": "Digital coletada bate com uma digital gravada após o registro inicial de mesário."
+    },
+    {
+        "nickname": "teste345",
+        "term": "Não é possível associar a habilitação a um mesário."
+    },
+    {
+        "nickname": "VOTER_PICTURE",
+        "term": "Foto do eleitor apresentada"
+    },
+    {
+        "nickname": "VOTING_ZONE",
+        "term": "Zona Eleitoral:"
+    },
+    {
+        "nickname": "VOTING_TOWN",
+        "term": "Município:"
+    },
+    {
+        "nickname": "VOTING_PLACE",
+        "term": "Local de Votação:"
+    },
+    {
+        "nickname": "VOTING_SECTION",
+        "term": "Seção Eleitoral:"
+    },
+    {
+        "nickname": "ATTEMPT_1_OK",
+        "term": "Capturada a digital. Tentativa [1] de [4]"
+    },
+    {
+        "nickname": "ATTEMPT_2_OK",
+        "term": "Capturada a digital. Tentativa [2] de [4]"
+    },
+    {
+        "nickname": "ATTEMPT_3_OK",
+        "term": "Capturada a digital. Tentativa [3] de [4]"
+    },
+    {
+        "nickname": "ATTEMPT_4_OK",
+        "term": "Capturada a digital. Tentativa [4] de [4]"
+    },
+    {
+        "nickname": "PRESIDENT_VOTE",
+        "term": "Voto confirmado para [Presidente]"
+    },
+    {
+        "nickname": "MANUAL_AUTH",
+        "term": "Solicitação de dado pessoal do eleitor para habilitação manual"
+    },
+    {
+        "nickname": "DATE_OF_BIRTH_FAIL",
+        "term": "Ano de nascimento digitado é diferente do cadastro"
+    },
+    {
+        "nickname": "CPF_ID_BY_POLL_WORKER",
+        "term": "Identificador digitado pelo mesário foi: (CPF)"
+    },
+    {
+        "nickname": "TITULO_ID_BY_POLL_WORKER",
+        "term": "Identificador digitado pelo mesário foi: (Título de eleitor)"
+    },
+    {
+        "nickname": "ID_BY_POLL_WORKER",
+        "term": "Identificador digitado pelo mesário foi:"
+    },
+    {
+        "nickname": "BIO_READING",
+        "term": "Capturada a digital."
+    },
+    {
+        "nickname": "QQQQ",
+        "term": "[1] de [4]"
+    },
+    {
+        "nickname": "ASK_FOR_BIO_1",
+        "term": "Solicita digital. Tentativa [1] de [4]"
+    },
+    {
+        "nickname": "ASK_FOR_BIO_2",
+        "term": "Solicita digital. Tentativa [2] de [4]"
+    },
+    {
+        "nickname": "ASK_FOR_BIO_3",
+        "term": "Solicita digital. Tentativa [3] de [4]"
+    },
+    {
+        "nickname": "ASK_FOR_BIO_4",
+        "term": "Solicita digital. Tentativa [4] de [4]"
+    },
+    {
+        "nickname": "VOTE_COUNTED",
+        "term": "O voto do eleitor foi computado"
+    },
+    {
+        "nickname": "TRYING_FINGERPRINT_1",
+        "term": "Número de tentativas de reconhecimento do dedo. Tentativa [1] de [4]"
+    },
+    {
+        "nickname": "TRYING_FINGERPRINT_2",
+        "term": "Número de tentativas de reconhecimento do dedo. Tentativa [2] de [4]"
+    },
+    {
+        "nickname": "TRYING_FINGERPRINT_3",
+        "term": "Número de tentativas de reconhecimento do dedo. Tentativa [3] de [4]"
+    },
+    {
+        "nickname": "TRYING_FINGERPRINT_4",
+        "term": "Número de tentativas de reconhecimento do dedo. Tentativa [4] de [4]"
+    },
+    {
+        "nickname": "FINGERPRINT_ID_BY_VOTER",
+        "term": "Tipo de habilitação do eleitor [biométrica]"
+    },
+    {
+        "nickname": "AUTH_TYPE",
+        "term": "Tipo de habilitação do eleitor ["
+    },
+    {
+        "nickname": "aadaf",
+        "term": "Tipo de habilitação"
+    },
+    {
+        "nickname": "FINGERPRINT_SCORE",
+        "term": "Batimento de digitais retornou o score"
+    },
+    {
+        "nickname": "ALERT",
+        "term": "ALERTA"
+    }
+]
