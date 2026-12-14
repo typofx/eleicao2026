@@ -108,7 +108,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 file_put_contents($docsFolder . '/' . $selectedFile, $content);
             }
 
-            $lines = preg_split("/\r\n|\n|\r/", $content);
+            $lines = $content === '' ? [] : preg_split("/\r\n|\n|\r/", rtrim($content, "\r\n"));
+            $totalLines = count($lines);
             $totalMatches = 0;
 
             foreach ($termsList as $item) {
@@ -161,10 +162,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $summary[$report['nickname']] = $countTotal;
 
                 if ($report['group'] !== '') {
-                    $groupReports[$report['group']][] = [
-                        'nickname' => $report['nickname'],
-                        'total' => $countTotal
-                    ];
                     $groupTotals[$report['group']] = ($groupTotals[$report['group']] ?? 0) + $countTotal;
                 }
 
@@ -190,6 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     'serial' => $sectionInfo['urn_serial'] ?? '',
                     'model' => $sectionInfo['urn_model'] ?? '',
                     'source_file' => $originalName,
+                    'total_lines' => $totalLines,
                     'parsed_at' => $parsedAt
                 ],
                 'summary' => $summary ?? [],
@@ -283,6 +281,10 @@ foreach (scandir($docsFolder) as $entry) {
     echo '<p><strong>JSON de dados:</strong> <a href=".json/data/' . rawurlencode($infoJsonFile) . '" target="_blank">.json/data/' . htmlspecialchars($infoJsonFile) . '</a>' . "\n"
         . '<strong>JSON de mesários:</strong> <a href=".json/data/' . rawurlencode($pollWorkersJsonFile) . '" target="_blank">.json/data/' . htmlspecialchars($pollWorkersJsonFile) . '</a></p>';
 } ?>
+
+<?php if (isset($totalLines)): ?>
+<p><strong>Linhas no arquivo:</strong> <?= $totalLines ?></p>
+<?php endif; ?>
 
 <?php if (!empty($sectionInfo)) {
     echo '<p><strong>ID da Seção:</strong> ' . htmlspecialchars($sectionInfo['id']) . "\n"
@@ -449,30 +451,48 @@ foreach (scandir($docsFolder) as $entry) {
         }
     }
 
-    if (!empty($groupReports)) {
-        echo '<h3>Relatório por grupo</h3>';
-        foreach ($groupReports as $groupName => $items) {
-            echo '<h4>' . htmlspecialchars($groupName) . '</h4>';
-            $row = 0;
-            echo '<table>
-                <tr>
-                    <th>&ensp;#&ensp;</th>
-                    <th>&ensp;Apelido&ensp;</th>
-                    <th>&ensp;Ocorrências&ensp;</th>
-                </tr>';
-                foreach ($items as $gItem) {
-                    echo '<tr>
-                        <td>' . (++$row) . '</td>
-                        <td>' . htmlspecialchars($gItem['nickname']) . '</td>
-                        <td>' . $gItem['total'] . '</td>
-                    </tr>';
-                }
+    if (!empty($pollWorkersList)) {
+        echo '<h3>Mesários</h3>';
+        $row = 0;
+        $workersTotal = 0;
+        echo '<table>
+            <tr>
+                <th>&ensp;#&ensp;</th>
+                <th>&ensp;Mesário&ensp;</th>
+                <th>&ensp;Quantidade&ensp;</th>
+            </tr>';
+            foreach ($pollWorkersList as $voterId => $workerInfo) {
+                $workersTotal += $workerInfo['total_occurrences'];
                 echo '<tr>
-                    <th colspan="2">&ensp;Total&ensp;</th>
-                    <th>' . $groupTotals[$groupName] . '</th>
+                    <td>' . (++$row) . '</td>
+                    <td>' . htmlspecialchars((string) $voterId) . '</td>
+                    <td>' . $workerInfo['total_occurrences'] . '</td>
                 </tr>';
-            echo '</table>';
-        }
+            }
+            echo '<tr>
+                <th colspan="2">&ensp;Total&ensp;</th>
+                <th>' . $workersTotal . '</th>
+            </tr>';
+        echo '</table>';
+    }
+
+    if (!empty($groupTotals)) {
+        echo '<h3>Relatório por grupo</h3>';
+        $row = 0;
+        echo '<table>
+            <tr>
+                <th>&ensp;#&ensp;</th>
+                <th>&ensp;Grupo&ensp;</th>
+                <th>&ensp;Total&ensp;</th>
+            </tr>';
+            foreach ($groupTotals as $groupName => $groupSum) {
+                echo '<tr>
+                    <td>' . (++$row) . '</td>
+                    <td>' . htmlspecialchars($groupName) . '</td>
+                    <td>' . $groupSum . '</td>
+                </tr>';
+            }
+        echo '</table>';
     }
 } ?>
 
