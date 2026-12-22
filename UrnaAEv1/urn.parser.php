@@ -433,7 +433,7 @@ foreach (scandir($docsFolder) as $entry) {
 <head>
     <meta charset="UTF-8">
     <title>Processar Arquivo</title>
-    <link rel="stylesheet" href="urn.style.css?v=4">
+    <link rel="stylesheet" href="urn.style.css?v=5">
     <link rel="stylesheet" href="https://www.typofx.ie/.scr/all.min.css">
 </head>
 <body>
@@ -667,12 +667,12 @@ foreach (scandir($docsFolder) as $entry) {
             </tr>';
             foreach ($pollWorkerRows as $wRow) {
                 $workersTotal += $wRow['quantity'];
-                $dupClass = count($workerSections[$wRow['voter_id']]) >= 2 ? ' class="worker-duplicate"' : '';
-                echo '<tr>
+                $isDup = count($workerSections[$wRow['voter_id']]) >= 2;
+                echo '<tr' . ($isDup ? ' class="worker-duplicate"' : '') . '>
                     <td>' . (++$row) . '</td>
-                    <td' . $dupClass . '>' . htmlspecialchars($wRow['voter_id']) . '</td>
-                    <td' . $dupClass . '>' . $wRow['quantity'] . '</td>
-                    <td>' . htmlspecialchars($wRow['section_id']) . '</td>
+                    <td>' . htmlspecialchars($wRow['voter_id']) . '</td>
+                    <td>' . $wRow['quantity'] . '</td>
+                    <td' . ($isDup ? ' class="worker-duplicate-section"' : '') . '>' . htmlspecialchars($wRow['section_id']) . '</td>
                 </tr>';
             }
             echo '<tr>

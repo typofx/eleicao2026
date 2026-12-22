@@ -40,6 +40,10 @@ table {
     background-color: #ffff00;
 }
 
+.worker-duplicate-section {
+    background-color: #fff9b3;
+}
+
 .parser-layout {
     display: flex;
     justify-content: center;
